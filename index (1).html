@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Product Pricing Cards</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --accent: #06b6d4;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      min-height: 100vh;
+      padding: 60px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+    }
+
+    /* ---------- Header ---------- */
+    .tag {
+      display: inline-block;
+      background: #e0e7ff;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 35px;
+    }
+
+    /* ---------- Toggle ---------- */
+    .toggle-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: white;
+      padding: 10px 22px;
+      border-radius: 40px;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.12);
+      margin-bottom: 60px;
+      font-weight: 600;
+    }
+
+    .toggle-box .label {
+      color: var(--muted);
+      transition: color 0.3s;
+    }
+
+    .toggle-box .label.active {
+      color: var(--primary);
+    }
+
+    .switch {
+      position: relative;
+      width: 54px;
+      height: 28px;
+    }
+
+    .switch input {
+      display: none;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 3px;
+      top: 3px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+      transition: 0.3s;
+    }
+
+    .switch input:checked + .slider {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(26px);
+    }
+
+    .save-tag {
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+
+    /* ---------- Cards ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 30px;
+      max-width: 1020px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .card {
+      position: relative;
+      background: white;
+      padding: 45px 30px 35px;
+      border-radius: 22px;
+      border: 2px solid transparent;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+      overflow: hidden;
+      text-align: left;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .card:nth-child(2) { animation-delay: 0.15s; }
+    .card:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* hover effect */
+    .card:hover {
+      transform: translateY(-14px) scale(1.03);
+      box-shadow: 0 25px 50px rgba(79, 70, 229, 0.25);
+      border-color: var(--primary);
+    }
+
+    .card.featured {
+      background: linear-gradient(160deg, #4f46e5, #3730a3);
+      color: white;
+      padding-top: 55px;
+      padding-bottom: 45px;
+    }
+
+    .card.featured .desc,
+    .card.featured .price small,
+    .card.featured .features li {
+      color: #e0e7ff;
+    }
+
+    .card.featured .features li {
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .icon {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .price {
+      font-size: 50px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .price small {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .price .amount {
+      display: inline-block;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+
+    /* small animation when price changes */
+    .price .amount.change {
+      transform: translateY(-12px);
+      opacity: 0;
+    }
+
+    .billed {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+      height: 18px;
+    }
+
+    .card.featured .billed {
+      color: #c7d2fe;
+    }
+
+    .features {
+      list-style: none;
+      margin: 25px 0 30px;
+    }
+
+    .features li {
+      padding: 10px 0;
+      color: #475569;
+      font-size: 15px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .features li::before {
+      content: "✓";
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      margin-right: 10px;
+      border-radius: 50%;
+      background: #e0e7ff;
+      color: var(--primary);
+    }
+
+    .card.featured .features li::before {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--primary);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.35);
+    }
+
+    .card.featured .btn {
+      background: white;
+      color: var(--primary);
+      border-color: white;
+    }
+
+    .card.featured .btn:hover {
+      background: #e0e7ff;
+      color: var(--primary-dark);
+    }
+
+    /* ---------- Ribbon badge ---------- */
+    .ribbon {
+      position: absolute;
+      top: 22px;
+      right: -42px;
+      width: 150px;
+      padding: 6px 0;
+      text-align: center;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transform: rotate(45deg);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .ribbon.popular {
+      background: linear-gradient(90deg, #f97316, #ef4444);
+    }
+
+    .ribbon.best {
+      background: linear-gradient(90deg, #10b981, #059669);
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 30px; }
+      .card.featured { padding-top: 45px; padding-bottom: 35px; }
+    }
+  </style>
+</head>
+<body>
+
+  <span class="tag">PRICING</span>
+  <h1>Choose the <span>perfect plan</span></h1>
+  <p class="subtitle">Simple, transparent pricing. Cancel anytime.</p>
+
+  <!-- Billing toggle -->
+  <div class="toggle-box">
+    <span class="label active" id="monthlyLabel">Monthly</span>
+    <label class="switch">
+      <input type="checkbox" id="billingToggle">
+      <span class="slider"></span>
+    </label>
+    <span class="label" id="yearlyLabel">Yearly</span>
+    <span class="save-tag">Save 20%</span>
+  </div>
+
+  <!-- Pricing cards -->
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h2>Basic</h2>
+      <p class="desc">For individuals just starting out</p>
+      <div class="price">
+        $<span class="amount" data-monthly="9" data-yearly="7">9</span><small class="period">/month</small>
+      </div>
+      <p class="billed"></p>
+      <ul class="features">
+        <li>1 Project</li>
+        <li>5 GB Storage</li>
+        <li>Email Support</li>
+        <li>Basic Analytics</li>
+      </ul>
+      <button class="btn">Get Started</button>
+    </div>
+
+    <div class="card featured">
+      <div class="ribbon popular">POPULAR</div>
+      <div class="icon">⚡</div>
+      <h2>Pro</h2>
+      <p class="desc">Best for growing teams</p>
+      <div class="price">
+        $<span class="amount" data-monthly="29" data-yearly="23">29</span><small class="period">/month</small>
+      </div>
+      <p class="billed"></p>
+      <ul class="features">
+        <li>10 Projects</li>
+        <li>50 GB Storage</li>
+        <li>Priority Support</li>
+        <li>Advanced Analytics</li>
+      </ul>
+      <button class="btn">Get Started</button>
+    </div>
+
+    <div class="card">
+      <div class="ribbon best">BEST VALUE</div>
+      <div class="icon">👑</div>
+      <h2>Premium</h2>
+      <p class="desc">For large businesses</p>
+      <div class="price">
+        $<span class="amount" data-monthly="59" data-yearly="47">59</span><small class="period">/month</small>
+      </div>
+      <p class="billed"></p>
+      <ul class="features">
+        <li>Unlimited Projects</li>
+        <li>500 GB Storage</li>
+        <li>24/7 Support</li>
+        <li>Custom Integrations</li>
+      </ul>
+      <button class="btn">Get Started</button>
+    </div>
+
+  </div>
+
+  <script>
+    const toggle = document.getElementById("billingToggle");
+    const amounts = document.querySelectorAll(".amount");
+    const periods = document.querySelectorAll(".period");
+    const billedText = document.querySelectorAll(".billed");
+    const monthlyLabel = document.getElementById("monthlyLabel");
+    const yearlyLabel = document.getElementById("yearlyLabel");
+
+    toggle.addEventListener("change", function () {
+      const isYearly = toggle.checked;
+
+      // highlight the active label
+      monthlyLabel.classList.toggle("active", !isYearly);
+      yearlyLabel.classList.toggle("active", isYearly);
+
+      amounts.forEach(function (amt) {
+        // fade out the old price
+        amt.classList.add("change");
+
+        setTimeout(function () {
+          amt.textContent = isYearly ? amt.dataset.yearly : amt.dataset.monthly;
+          amt.classList.remove("change");
+        }, 250);
+      });
+
+      periods.forEach(function (p) {
+        p.textContent = "/month";
+      });
+
+      billedText.forEach(function (b, i) {
+        if (isYearly) {
+          const total = amounts[i].dataset.yearly * 12;
+          b.textContent = "Billed $" + total + " yearly";
+        } else {
+          b.textContent = "";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
